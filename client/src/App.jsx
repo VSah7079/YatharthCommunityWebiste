@@ -2,12 +2,13 @@ import React, { useState, useEffect } from 'react';
 import { api } from './services/api';
 import AppRoutes from './routes/AppRoutes';
 import AdminPage from './pages/AdminPage';
+import SmartImage from './components/SmartImage';
 
 // Initial seed state for instant hydration
 const INITIAL_USER = {
   id: "user_me",
   name: "Alok Kumar Sharma",
-  avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80",
+  avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80",
   cover: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80",
   role: "member",
   isVerified: true,
@@ -159,8 +160,8 @@ export default function App() {
                 </div>
               </div>
             </div>
-            {/* Desktop & Tablet Navigation (All 9 services inline on lg+ >= 1024px; Adaptive More on md 768-1023px) */}
-            <nav className="hidden md:flex items-center justify-center gap-0.5 lg:gap-1 2xl:gap-1.5 flex-1 mx-1 lg:mx-2 text-xs font-semibold whitespace-nowrap">
+            {/* Desktop & Tablet Navigation (5 primary + More on md/lg 768-1279px; all 9 inline on xl+ >= 1280px) */}
+            <nav className="hidden md:flex items-center justify-center gap-0.5 lg:gap-1 2xl:gap-1.5 flex-1 min-w-0 mx-1 lg:mx-2 text-xs font-semibold whitespace-nowrap">
               {/* Primary 5 Items: Visible on all screens >= 768px */}
               {primaryNavItems.map((item) => (
                 <button
@@ -180,12 +181,12 @@ export default function App() {
                 </button>
               ))}
 
-              {/* Secondary 4 Items: Inline on lg+ screens (>= 1024px, fits seamlessly) */}
+              {/* Secondary 4 Items: Inline on xl+ screens (>= 1280px) so 1024px never clips */}
               {secondaryNavItems.map((item) => (
                 <button
                   key={item.id}
                   onClick={() => navigate(item.id)}
-                  className={`hidden lg:inline-flex items-center gap-1 lg:gap-1.5 px-2 lg:px-2.5 xl:px-3 py-1.5 rounded-lg whitespace-nowrap flex-shrink-0 transition-all text-xs ${route === item.id
+                  className={`hidden xl:inline-flex items-center gap-1.5 px-2.5 2xl:px-3 py-1.5 rounded-lg whitespace-nowrap flex-shrink-0 transition-all text-xs ${route === item.id
                     ? 'text-orange-700 bg-orange-50 border border-orange-200/80 font-bold shadow-xs'
                     : 'text-slate-600 hover:text-orange-600 hover:bg-slate-100/70 border border-transparent font-medium'
                     }`}
@@ -195,8 +196,8 @@ export default function App() {
                 </button>
               ))}
 
-              {/* "More ▾" Dropdown: Visible ONLY on md (768px-1023px tablet view), Hidden on lg+ */}
-              <div className="relative inline-flex lg:hidden">
+              {/* "More ▾" Dropdown: Visible on md & lg (768px-1279px), Hidden on xl+ */}
+              <div className="relative inline-flex xl:hidden">
                 <button
                   onClick={() => setMoreMenuOpen(!moreMenuOpen)}
                   className={`px-2.5 py-1.5 rounded-lg whitespace-nowrap flex-shrink-0 transition-all inline-flex items-center gap-1 text-xs ${['business', 'education', 'events', 'achievements'].includes(route)
@@ -212,7 +213,7 @@ export default function App() {
                 {moreMenuOpen && (
                   <>
                     <div className="fixed inset-0 z-40" onClick={() => setMoreMenuOpen(false)}></div>
-                    <div className="absolute right-0 mt-2 w-60 bg-white rounded-2xl shadow-xl border border-slate-200/80 py-2 z-50 animate-fadeIn">
+                    <div className="absolute right-0 top-full mt-2 w-60 bg-white rounded-2xl shadow-xl border border-slate-200/80 py-2 z-50 animate-fadeIn">
                       <div className="px-4 py-1 text-[10px] uppercase font-black tracking-wider text-slate-400">
                         {lang === 'hi' ? 'अतिरिक्त समुदाय सेवाएं' : 'Additional Services'}
                       </div>
@@ -234,7 +235,7 @@ export default function App() {
             </nav>
 
             {/* Right Header Actions (Distinctly Separated with Vertical Divider) */}
-            <div className="flex items-center gap-1.5 sm:gap-2.5 flex-shrink-0 whitespace-nowrap pl-2 sm:pl-3 border-l border-slate-200">
+            <div className="flex items-center gap-1.5 sm:gap-2 flex-shrink-0 whitespace-nowrap pl-2 sm:pl-3 border-l border-slate-200">
               {/* Language Switch */}
               <button
                 onClick={() => {
@@ -242,21 +243,22 @@ export default function App() {
                   setLang(nextLang);
                   showToast(`Language switched to ${nextLang === 'en' ? 'हिन्दी' : 'English'}`);
                 }}
-                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full text-xs font-semibold bg-slate-100 hover:bg-orange-50 hover:text-orange-700 text-slate-700 border border-slate-200 transition whitespace-nowrap flex-shrink-0"
+                className="inline-flex items-center gap-1 px-2 sm:px-2.5 py-1.5 rounded-full text-xs font-semibold bg-slate-100 hover:bg-orange-50 hover:text-orange-700 text-slate-700 border border-slate-200 transition whitespace-nowrap flex-shrink-0"
                 title="Switch Language / भाषा बदलें"
               >
                 <span className="text-sm">🌐</span>
-                <span className="whitespace-nowrap">{lang === 'en' ? 'हिन्दी' : 'English'}</span>
+                <span className="hidden sm:inline whitespace-nowrap">{lang === 'en' ? 'हिन्दी' : 'English'}</span>
+                <span className="sm:hidden whitespace-nowrap text-[11px]">{lang === 'en' ? 'HI' : 'EN'}</span>
               </button>
 
               {/* User Profile / Sign In */}
               {isLoggedIn ? (
                 <button
                   onClick={() => navigate('dashboard')}
-                  className="inline-flex items-center gap-1.5 py-1 pl-1 pr-2.5 rounded-full bg-slate-100 hover:bg-orange-50 text-slate-800 hover:text-orange-900 border border-slate-200 hover:border-orange-200 transition whitespace-nowrap flex-shrink-0 shadow-xs"
+                  className="inline-flex items-center gap-1.5 py-1 pl-1 pr-1 sm:pr-2.5 rounded-full bg-slate-100 hover:bg-orange-50 text-slate-800 hover:text-orange-900 border border-slate-200 hover:border-orange-200 transition whitespace-nowrap flex-shrink-0 shadow-xs"
                   title="My Dashboard"
                 >
-                  <img src={user.avatar} alt={user.name} className="w-7 h-7 rounded-full object-cover ring-2 ring-orange-500 flex-shrink-0" />
+                  <SmartImage src={user.avatar} alt={user.name} className="w-7 h-7 rounded-full ring-2 ring-orange-500 flex-shrink-0" />
                   <span className="text-xs font-bold leading-none hidden sm:inline whitespace-nowrap">
                     {user.name.split(" ")[0]}
                   </span>
@@ -316,9 +318,9 @@ export default function App() {
 
               {/* User Profile Strip */}
               {isLoggedIn && (
-                <div className="p-4 bg-orange-50/50 border-b border-orange-100 flex items-center justify-between">
-                  <div className="flex items-center gap-3">
-                    <img src={user.avatar} alt={user.name} className="w-11 h-11 rounded-2xl object-cover ring-2 ring-orange-500 shadow-sm" />
+                <div className="p-4 bg-orange-50/50 border-b border-orange-100 flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-3 min-w-0">
+                    <SmartImage src={user.avatar} alt={user.name} className="w-11 h-11 rounded-2xl ring-2 ring-orange-500 shadow-sm flex-shrink-0" />
                     <div className="min-w-0">
                       <p className="font-bold text-slate-900 text-xs truncate">{user.name}</p>
                       <p className="text-[10px] text-slate-500 truncate">{user.profession}</p>
@@ -327,7 +329,7 @@ export default function App() {
                   </div>
                   <button
                     onClick={() => navigate('profile')}
-                    className="px-2.5 py-1 rounded-lg border border-orange-200 text-orange-700 font-bold text-[10px] hover:bg-orange-100"
+                    className="px-2.5 py-1 rounded-lg border border-orange-200 text-orange-700 font-bold text-[10px] hover:bg-orange-100 flex-shrink-0"
                   >
                     Profile
                   </button>
@@ -422,11 +424,11 @@ export default function App() {
       </main>
 
       {/* Mobile Bottom Navigation Bar (Visible on mobile phones < 768px md) */}
-      <div className="fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200 md:hidden shadow-2xl px-2 py-1.5 safe-bottom">
-        <div className="flex items-center justify-around max-w-md mx-auto">
+      <div className="fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200 md:hidden shadow-2xl px-1 py-1.5 safe-bottom">
+        <div className="grid grid-cols-5 items-center max-w-md mx-auto">
           <button
             onClick={() => navigate('dashboard')}
-            className={`flex flex-col items-center justify-center p-1 text-[10px] font-bold ${route === 'dashboard' ? 'text-orange-600' : 'text-slate-500'}`}
+            className={`flex flex-col items-center justify-center p-1 text-[10px] font-bold leading-tight ${route === 'dashboard' ? 'text-orange-600' : 'text-slate-500'}`}
           >
             <span className="text-lg">🏠</span>
             <span>Home</span>
@@ -434,7 +436,7 @@ export default function App() {
 
           <button
             onClick={() => navigate('directory')}
-            className={`flex flex-col items-center justify-center p-1 text-[10px] font-bold ${route === 'directory' ? 'text-orange-600' : 'text-slate-500'}`}
+            className={`flex flex-col items-center justify-center p-1 text-[10px] font-bold leading-tight ${route === 'directory' ? 'text-orange-600' : 'text-slate-500'}`}
           >
             <span className="text-lg">👥</span>
             <span>Network</span>
@@ -443,26 +445,26 @@ export default function App() {
           {/* Highlighted Central Post Button */}
           <button
             onClick={() => setActiveModal('post')}
-            className="flex flex-col items-center justify-center -mt-5"
+            className="flex flex-col items-center justify-center -mt-4"
           >
-            <div className="w-12 h-12 rounded-full bg-gradient-to-r from-orange-600 to-amber-600 flex items-center justify-center text-white text-xl shadow-lg shadow-orange-600/40">
+            <div className="w-11 h-11 rounded-full bg-gradient-to-r from-orange-600 to-amber-600 flex items-center justify-center text-white text-xl shadow-lg shadow-orange-600/40 ring-4 ring-white">
               +
             </div>
-            <span className="text-[10px] font-bold text-slate-700 mt-0.5">Post</span>
+            <span className="text-[10px] font-bold text-slate-700 mt-0.5 leading-tight">Post</span>
           </button>
 
           <button
             onClick={() => navigate('messages')}
-            className={`flex flex-col items-center justify-center p-1 text-[10px] font-bold relative ${route === 'messages' ? 'text-orange-600' : 'text-slate-500'}`}
+            className={`flex flex-col items-center justify-center p-1 text-[10px] font-bold relative leading-tight ${route === 'messages' ? 'text-orange-600' : 'text-slate-500'}`}
           >
             <span className="text-lg">💬</span>
-            <span className="absolute top-1 right-2 w-2 h-2 rounded-full bg-orange-600"></span>
+            <span className="absolute top-1 right-3 w-2 h-2 rounded-full bg-orange-600"></span>
             <span>Chats</span>
           </button>
 
           <button
             onClick={() => navigate('profile')}
-            className={`flex flex-col items-center justify-center p-1 text-[10px] font-bold ${route === 'profile' ? 'text-orange-600' : 'text-slate-500'}`}
+            className={`flex flex-col items-center justify-center p-1 text-[10px] font-bold leading-tight ${route === 'profile' ? 'text-orange-600' : 'text-slate-500'}`}
           >
             <span className="text-lg">👤</span>
             <span>Profile</span>
@@ -833,7 +835,7 @@ export default function App() {
                       <label className="block text-slate-600 font-semibold mb-1">Full Name (पूरा नाम) *</label>
                       <input type="text" placeholder="e.g. Alok Kumar Sharma" className="w-full px-3 py-2 rounded-xl border border-slate-200 outline-none" defaultValue="Alok Kumar Sharma" />
                     </div>
-                    <div className="grid grid-cols-2 gap-2">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                       <div>
                         <label className="block text-slate-600 font-semibold mb-1">Mobile Number *</label>
                         <input type="text" placeholder="+91 98765 43210" className="w-full px-3 py-2 rounded-xl border border-slate-200 outline-none" defaultValue="+91 98765 43210" />
@@ -843,7 +845,7 @@ export default function App() {
                         <input type="email" placeholder="alok@example.com" className="w-full px-3 py-2 rounded-xl border border-slate-200 outline-none" defaultValue="alok@example.com" />
                       </div>
                     </div>
-                    <div className="grid grid-cols-2 gap-2">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                       <div>
                         <label className="block text-slate-600 font-semibold mb-1">Gender</label>
                         <select className="w-full px-3 py-2 rounded-xl border border-slate-200 outline-none font-semibold">
@@ -869,7 +871,7 @@ export default function App() {
                 {regStep === 2 && (
                   <div className="space-y-3">
                     <p className="font-bold text-slate-800 text-sm">Step 2: Location & Profession</p>
-                    <div className="grid grid-cols-2 gap-2">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                       <div>
                         <label className="block text-slate-600 font-semibold mb-1">State (राज्य) *</label>
                         <select className="w-full px-3 py-2 rounded-xl border border-slate-200 outline-none font-semibold">
@@ -911,7 +913,7 @@ export default function App() {
                   <div className="space-y-3">
                     <p className="font-bold text-slate-800 text-sm">Step 3: Purpose Tags (Multi-Select)</p>
                     <p className="text-[11px] text-slate-500">Choose all purposes you want to connect for (Blueprint Section 7):</p>
-                    <div className="grid grid-cols-2 gap-2 text-xs">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
                       {[
                         { id: 'comm', label: "🤝 Community Social" },
                         { id: 'matr', label: "💍 Matrimonial Alliance" },

@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import SmartImage from '../components/SmartImage';
 
 export default function MatrimonialPage({ matrimonial = [], showToast, setActiveModal }) {
   const [genderFilter, setGenderFilter] = useState('all');
@@ -121,7 +122,7 @@ export default function MatrimonialPage({ matrimonial = [], showToast, setActive
           <div key={i} className="group bg-white rounded-3xl p-5 sm:p-8 border border-slate-200/80 hover:border-orange-300 hover:shadow-xl transition-all duration-300 flex flex-col justify-between space-y-5">
             <div className="flex flex-col sm:flex-row items-center sm:items-start text-center sm:text-left gap-4 sm:gap-6">
               <div className="relative flex-shrink-0">
-                <img src={p.photo} alt={p.name} className="w-24 h-24 sm:w-28 sm:h-28 rounded-3xl object-cover ring-4 ring-orange-100 shadow-md" />
+                <SmartImage src={p.photo} alt={p.name} className="w-24 h-24 sm:w-28 sm:h-28 rounded-3xl ring-4 ring-orange-100 shadow-md" />
                 <span className="absolute -bottom-1 -right-1 bg-emerald-500 text-white text-[10px] font-bold px-2 py-0.5 rounded-full shadow-xs">✓ Verified</span>
               </div>
               <div className="space-y-1.5 w-full">

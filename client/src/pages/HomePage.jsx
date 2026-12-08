@@ -1,4 +1,5 @@
 import React from 'react';
+import SmartImage from '../components/SmartImage';
 
 export default function HomePage({ navigate, lang, showToast, setActiveModal }) {
   const isHi = lang === 'hi';
@@ -72,10 +73,10 @@ export default function HomePage({ navigate, lang, showToast, setActiveModal }) 
 
             {/* Social Proof Avatars */}
             <div className="flex items-center gap-3 pt-2 text-xs text-slate-500 font-medium">
-              <div className="flex -space-x-2 overflow-hidden">
-                <img className="inline-block h-8 w-8 rounded-full ring-2 ring-white object-cover" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=120&q=80" alt="Member" />
-                <img className="inline-block h-8 w-8 rounded-full ring-2 ring-white object-cover" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=120&q=80" alt="Member" />
-                <img className="inline-block h-8 w-8 rounded-full ring-2 ring-white object-cover" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=120&q=80" alt="Member" />
+              <div className="flex -space-x-2 overflow-hidden flex-shrink-0">
+                <SmartImage className="inline-block h-8 w-8 rounded-full ring-2 ring-white" src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=160&q=80" alt="Dr Ananya Sharma" />
+                <SmartImage className="inline-block h-8 w-8 rounded-full ring-2 ring-white" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=160&q=80" alt="Alok Sharma" />
+                <SmartImage className="inline-block h-8 w-8 rounded-full ring-2 ring-white" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=160&q=80" alt="Saurabh Pandey" />
                 <span className="flex items-center justify-center h-8 w-8 rounded-full ring-2 ring-white bg-orange-100 text-orange-800 text-[10px] font-bold">+3.4k</span>
               </div>
               <span><strong>3,420+</strong> सदस्य आज सक्रिय हैं • 48 ज़िला मंडल</span>

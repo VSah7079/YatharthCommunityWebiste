@@ -1,4 +1,5 @@
 import React from 'react';
+import SmartImage from '../components/SmartImage';
 
 export default function EducationPage({ showToast }) {
   const mentors = [
@@ -22,7 +23,7 @@ export default function EducationPage({ showToast }) {
       name: "Dr. Ananya Sharma", 
       role: "NEET & Medical Research Career", 
       rank: "AIIMS Patna • Cardiologist", 
-      avatar: "https://images.unsplash.com/photo-1594824813589-fb5ff50b86a8?auto=format&fit=crop&w=200&q=80",
+      avatar: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=300&q=80",
       sessions: "95+ Doctors Mentored",
       desc: "Pre-medical NEET strategy, career specialization pathways after MBBS, and public health research fellowships." 
     },
@@ -58,7 +59,7 @@ export default function EducationPage({ showToast }) {
           <div key={i} className="group bg-white rounded-3xl p-5 sm:p-6 border border-slate-200/80 hover:border-orange-300 hover:shadow-xl transition-all duration-300 flex flex-col justify-between space-y-4">
             <div className="space-y-3">
               <div className="flex items-center gap-3">
-                <img src={m.avatar} alt={m.name} className="w-14 h-14 rounded-2xl object-cover ring-2 ring-orange-100 shadow-sm flex-shrink-0" />
+                <SmartImage src={m.avatar} alt={m.name} className="w-14 h-14 rounded-2xl ring-2 ring-orange-100 shadow-sm flex-shrink-0" />
                 <div className="min-w-0">
                   <h4 className="font-bold text-slate-900 text-sm sm:text-base group-hover:text-orange-600 transition-colors truncate">{m.name}</h4>
                   <p className="text-[11px] text-orange-700 font-semibold truncate">{m.role}</p>

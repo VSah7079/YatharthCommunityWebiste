@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import SmartImage from '../components/SmartImage';
 
 export default function DashboardPage({ user, navigate, showToast, setActiveModal }) {
   const [activeTab, setActiveTab] = useState('all');
@@ -11,7 +12,7 @@ export default function DashboardPage({ user, navigate, showToast, setActiveModa
       author: "Saurabh Pandey",
       role: "Engineering Lead @ Google Cloud",
       district: "Bengaluru / Begusarai",
-      avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80",
+      avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=300&q=80",
       tag: "Career & Tech",
       category: "referrals",
       time: "2 hours ago",
@@ -125,10 +126,10 @@ export default function DashboardPage({ user, navigate, showToast, setActiveModa
       <div className="bg-white rounded-3xl p-5 sm:p-8 border border-slate-200/90 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-5 sm:gap-6">
         <div className="flex items-center gap-4 sm:gap-5">
           <div className="relative flex-shrink-0">
-            <img 
+            <SmartImage 
               src={user.avatar} 
               alt={user.name} 
-              className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl object-cover ring-4 ring-orange-100 shadow-md" 
+              className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl ring-4 ring-orange-100 shadow-md" 
             />
             <span className="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-emerald-500 border-2 border-white flex items-center justify-center text-[10px] text-white font-bold" title="Verified Member">
               ✓
@@ -223,7 +224,7 @@ export default function DashboardPage({ user, navigate, showToast, setActiveModa
           {/* Quick Post Box */}
           <div className="bg-white rounded-3xl p-5 border border-slate-200/90 shadow-sm space-y-3">
             <div className="flex gap-3 items-center">
-              <img src={user.avatar} alt={user.name} className="w-10 h-10 rounded-xl object-cover ring-2 ring-orange-100 flex-shrink-0" />
+              <SmartImage src={user.avatar} alt={user.name} className="w-10 h-10 rounded-xl ring-2 ring-orange-100 flex-shrink-0" />
               <input
                 type="text"
                 placeholder="Share news, guidance, or community updates with Samaj..."
@@ -291,7 +292,7 @@ export default function DashboardPage({ user, navigate, showToast, setActiveModa
                 {/* Author Info */}
                 <div className="flex justify-between items-start gap-3">
                   <div className="flex items-center gap-3 min-w-0">
-                    <img src={p.avatar} alt={p.author} className="w-11 h-11 rounded-2xl object-cover ring-2 ring-orange-100 flex-shrink-0" />
+                    <SmartImage src={p.avatar} alt={p.author} className="w-11 h-11 rounded-2xl ring-2 ring-orange-100 flex-shrink-0" />
                     <div className="min-w-0">
                       <div className="flex items-center gap-1.5">
                         <h4 className="font-bold text-slate-900 text-sm truncate">{p.author}</h4>

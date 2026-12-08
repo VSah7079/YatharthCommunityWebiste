@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import SmartImage from '../components/SmartImage';
 
 export default function ProfilePage({ user, showToast, setActiveModal, navigate }) {
   const [activeTab, setActiveTab] = useState('about');
@@ -34,27 +35,35 @@ export default function ProfilePage({ user, showToast, setActiveModal, navigate 
       <div className="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
         
         {/* Cover Graphic Banner */}
-        <div className="h-32 sm:h-44 bg-gradient-to-r from-slate-950 via-slate-900 to-orange-950 relative p-4 flex items-end justify-between">
-          <div className="absolute inset-0 opacity-10 bg-[radial-gradient(#ea580c_1px,transparent_1px)] [background-size:16px_16px]"></div>
-          <span className="relative z-10 px-3 py-1 rounded-full bg-black/40 backdrop-blur-md border border-white/10 text-orange-300 text-[10px] font-black uppercase tracking-wider">
+        <div className="h-36 sm:h-48 bg-gradient-to-r from-slate-950 via-slate-900 to-orange-950 relative p-4 flex items-end justify-between overflow-hidden">
+          {user.cover && (
+            <SmartImage
+              src={user.cover}
+              alt="Profile Cover"
+              isCover={true}
+              className="absolute inset-0 w-full h-full opacity-45"
+            />
+          )}
+          <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-900/40 to-transparent"></div>
+          <span className="relative z-10 px-3 py-1 rounded-full bg-black/50 backdrop-blur-md border border-white/15 text-orange-300 text-[10px] font-black uppercase tracking-wider">
             🏛️ SAMAJ CONNECT VERIFIED MEMBER
           </span>
-          <span className="relative z-10 text-white/80 text-xs font-medium hidden sm:inline">
+          <span className="relative z-10 text-white/85 text-xs font-medium hidden sm:inline">
             Member ID: SC-2026-0814
           </span>
         </div>
 
         {/* Profile Info & Header Strip */}
-        <div className="px-5 sm:px-8 pb-6 sm:pb-8">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 -mt-14 sm:-mt-16 mb-6">
+        <div className="px-4 sm:px-8 pb-6 sm:pb-8 relative z-10">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 -mt-12 sm:-mt-16 mb-6">
             
             {/* Avatar & Basic Info */}
             <div className="flex flex-col sm:flex-row items-start sm:items-end gap-4">
-              <div className="relative">
-                <img
+              <div className="relative flex-shrink-0">
+                <SmartImage
                   src={user.avatar}
                   alt={profileData.name}
-                  className="w-24 h-24 sm:w-28 sm:h-28 rounded-3xl object-cover ring-4 ring-white shadow-xl bg-white"
+                  className="w-24 h-24 sm:w-28 sm:h-28 rounded-3xl ring-4 ring-white shadow-xl bg-white"
                 />
                 <span className="absolute bottom-1 right-1 w-6 h-6 rounded-full bg-emerald-500 border-2 border-white flex items-center justify-center text-xs text-white font-bold" title="Verified Member">
                   ✓

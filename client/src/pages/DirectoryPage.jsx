@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import SmartImage from '../components/SmartImage';
 
 export default function DirectoryPage({ navigate, members = [], setSelectedItem, setActiveModal, showToast }) {
   const [districtFilter, setDistrictFilter] = useState('all');
@@ -15,7 +16,7 @@ export default function DirectoryPage({ navigate, members = [], setSelectedItem,
       state: "Bihar",
       gotra: "Kashyap",
       purposes: ["Community", "Education", "Help"],
-      avatar: "https://images.unsplash.com/photo-1594824813589-fb5ff50b86a8?auto=format&fit=crop&w=200&q=80",
+      avatar: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=300&q=80",
       bio: "Dedicated medical practitioner & academician. Happy to provide medical guidance and student mentorship."
     },
     {
@@ -184,7 +185,7 @@ export default function DirectoryPage({ navigate, members = [], setSelectedItem,
             <div className="space-y-3.5">
               <div className="flex items-start gap-3.5">
                 <div className="relative flex-shrink-0">
-                  <img src={m.avatar} alt={m.name} className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl object-cover ring-2 ring-orange-100 shadow-sm" />
+                  <SmartImage src={m.avatar} alt={m.name} className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl ring-2 ring-orange-100 shadow-sm" />
                   <span className="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-emerald-500 text-white flex items-center justify-center text-[10px] font-bold shadow-xs">✓</span>
                 </div>
                 <div className="min-w-0 flex-1">

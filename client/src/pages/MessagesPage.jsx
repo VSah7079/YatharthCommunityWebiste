@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import SmartImage from '../components/SmartImage';
 
 export default function MessagesPage({ showToast }) {
   const [activeConvId, setActiveConvId] = useState(1);
@@ -11,7 +12,7 @@ export default function MessagesPage({ showToast }) {
       name: "Saurabh Pandey",
       role: "Engineering Lead @ Google Cloud",
       district: "Bengaluru / Begusarai",
-      avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80",
+      avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=300&q=80",
       purpose: "Career & Mentorship",
       status: "Online",
       unread: 0,
@@ -158,7 +159,7 @@ export default function MessagesPage({ showToast }) {
                 }`}
               >
                 <div className="relative flex-shrink-0">
-                  <img src={conv.avatar} alt={conv.name} className="w-11 h-11 rounded-2xl object-cover ring-2 ring-orange-100" />
+                  <SmartImage src={conv.avatar} alt={conv.name} className="w-11 h-11 rounded-2xl ring-2 ring-orange-100" />
                   {conv.status === 'Online' && (
                     <span className="absolute bottom-0 right-0 w-3 h-3 rounded-full bg-emerald-500 border-2 border-white"></span>
                   )}
@@ -202,7 +203,7 @@ export default function MessagesPage({ showToast }) {
               >
                 ←
               </button>
-              <img src={activeConv.avatar} alt={activeConv.name} className="w-10 h-10 rounded-2xl object-cover ring-2 ring-orange-100 flex-shrink-0" />
+              <SmartImage src={activeConv.avatar} alt={activeConv.name} className="w-10 h-10 rounded-2xl ring-2 ring-orange-100 flex-shrink-0" />
               <div className="min-w-0">
                 <div className="flex items-center gap-1.5">
                   <h4 className="font-bold text-slate-900 text-sm truncate">{activeConv.name}</h4>

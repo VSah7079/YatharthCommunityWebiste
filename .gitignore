@@ -7,7 +7,7 @@ dist/
 build/
 **/dist/
 
-# Environment variables & secrets
+# Environment variables & secre ts
 .env
 .env.local
 .env.*.local

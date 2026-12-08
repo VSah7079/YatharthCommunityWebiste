@@ -1,0 +1,112 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&family=Rozha+One&display=swap');
+
+:root {
+  --primary: #ea580c;
+  --primary-hover: #c2410c;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  background-color: #f8fafc;
+  color: #1e293b;
+  -webkit-tap-highlight-color: transparent;
+  text-size-adjust: 100%;
+  -webkit-text-size-adjust: 100%;
+}
+
+img, video {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+.font-serif {
+  font-family: 'Rozha One', Georgia, serif;
+}
+
+/* ==========================================================================
+   Universal Navbar & Header Anti-Wrap & Layout Rules (100% Responsive)
+   ========================================================================== */
+header nav button,
+header nav a,
+.nav-pill,
+.navbar-btn {
+  white-space: nowrap;
+  flex-shrink: 0;
+  word-break: keep-all;
+}
+
+/* Prevent text/span inside buttons from stacking vertically */
+header button span,
+nav button span {
+  white-space: nowrap;
+  word-break: keep-all;
+}
+
+/* Strictly hide elements with md:hidden on desktop screens (>= 768px) */
+@media (min-width: 768px) {
+  .md\:hidden {
+    display: none !important;
+  }
+}
+
+/* Smooth Horizontal Scroll without visible ugly scrollbars */
+.scrollbar-none::-webkit-scrollbar,
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-none,
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Global scrollbars for vertical scrolling */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Safe area inset support for mobile bottom navigation */
+.safe-bottom {
+  padding-bottom: calc(0.5rem + env(safe-area-inset-bottom, 0px));
+}
+
+/* Subtle animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.98); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.15s ease-out forwards;
+}
+
+/* Mobile responsive touch targets */
+@media (max-width: 640px) {
+  button, input, select, textarea {
+    font-size: 14px !important; /* Prevents auto-zoom on iOS Safari */
+  }
+}

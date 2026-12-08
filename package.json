@@ -1,0 +1,21 @@
+{
+  "name": "samaj-connect",
+  "version": "1.0.0",
+  "description": "Samaj Connect - Bhumihar Brahmin Social Networking Community Website (MERN Stack)",
+  "scripts": {
+    "start": "node server/server.js",
+    "server": "node server/server.js",
+    "client": "npm --prefix client run dev",
+    "build": "npm --prefix client run build",
+    "install:all": "npm --prefix server install && npm --prefix client install"
+  },
+  "keywords": [
+    "mern",
+    "react",
+    "express",
+    "mongodb",
+    "community-network"
+  ],
+  "author": "Yatharth Community",
+  "license": "ISC"
+}
